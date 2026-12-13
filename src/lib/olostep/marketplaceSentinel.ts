@@ -78,6 +78,8 @@ export interface MarketplaceScanSummary {
     listingTitle: string;
     matchTier: MarketplaceMatchTier;
     confidenceScore: number;
+    listedPricePkr: number;
+    scrapedAt: Date;
     simulated: boolean;
   }>;
 }
@@ -515,6 +517,8 @@ async function classifyAndSave(
   matchTier: MarketplaceMatchTier;
   confidenceScore: number;
   simulated: boolean;
+  listedPricePkr: number;
+  scrapedAt: Date;
 }> {
   const match = alertMatchesListing(candidate.alert, candidate);
   const priceAnomaly = isPriceAnomaly(candidate.listedPricePkr, mrp);
@@ -557,6 +561,9 @@ async function classifyAndSave(
     geminiVisualMarkers: visualMarkers,
     sourceText: candidate.sourceText.slice(0, 10_000),
   });
+  const listedPricePkr = Number(candidate.listedPricePkr) || 0;
+  const normalizedConfidenceScore = Number(confidenceScore) || 0;
+  const scrapedAt = new Date();
 
   const saved = await MarketplaceHit.findOneAndUpdate(
     {
@@ -571,12 +578,12 @@ async function classifyAndSave(
         platform: candidate.platform,
         listingTitle: candidate.listingTitle,
         sellerName: candidate.sellerName,
-        listedPricePkr: candidate.listedPricePkr,
+        listedPricePkr,
         listingUrl: candidate.listingUrl,
         matchTier: tier,
-        confidenceScore,
+        confidenceScore: normalizedConfidenceScore,
         evidenceSnapshot,
-        scrapedAt: new Date(),
+        scrapedAt,
         simulated: candidate.simulated,
       },
     },
@@ -590,7 +597,9 @@ async function classifyAndSave(
     platform: saved.platform,
     listingTitle: saved.listingTitle,
     matchTier: saved.matchTier,
-    confidenceScore: saved.confidenceScore,
+    confidenceScore: Number(saved.confidenceScore) || 0,
+    listedPricePkr: Number(saved.listedPricePkr) || 0,
+    scrapedAt: saved.scrapedAt ?? new Date(),
     simulated: saved.simulated ?? false,
   };
 }

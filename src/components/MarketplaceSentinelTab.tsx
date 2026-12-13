@@ -17,6 +17,55 @@ interface MarketplaceSentinelTabProps {
   onHitsUpdated: () => void;
 }
 
+type ScanHitInput = Partial<DashboardMarketplaceHit> & {
+  id?: unknown;
+  _id?: unknown;
+};
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === "object" && value !== null && !Array.isArray(value);
+}
+
+function normalizeScanHits(data: unknown): DashboardMarketplaceHit[] {
+  const payload = isRecord(data) ? data : {};
+  const values = Array.isArray(payload.hits)
+    ? payload.hits
+    : Array.isArray(payload.results)
+      ? payload.results
+      : Array.isArray(data)
+        ? data
+        : [];
+
+  return values.filter(isRecord).map((value, index) => {
+    const hit = value as ScanHitInput;
+    const score = Number(hit.confidenceScore);
+    const price = Number(hit.listedPricePkr);
+    const tier = hit.matchTier === "CONFIRMED" || hit.matchTier === "PROBABLE"
+      ? hit.matchTier
+      : "POSSIBLE";
+    const scrapedAt =
+      typeof hit.scrapedAt === "string" && !Number.isNaN(Date.parse(hit.scrapedAt))
+        ? hit.scrapedAt
+        : new Date().toISOString();
+
+    return {
+      _id: String(hit._id ?? hit.id ?? `scan-hit-${index}`),
+      alertId: typeof hit.alertId === "string" ? hit.alertId : "",
+      alertNo: typeof hit.alertNo === "string" ? hit.alertNo : "Alert reference unavailable",
+      platform: typeof hit.platform === "string" ? hit.platform : "Marketplace",
+      listingTitle: typeof hit.listingTitle === "string" ? hit.listingTitle : "Listing details unavailable",
+      sellerName: typeof hit.sellerName === "string" ? hit.sellerName : "Seller not identified",
+      listedPricePkr: Number.isFinite(price) ? price : 0,
+      listingUrl: typeof hit.listingUrl === "string" ? hit.listingUrl : "#",
+      matchTier: tier,
+      confidenceScore: Number.isFinite(score) ? score : 0,
+      evidenceSnapshot: typeof hit.evidenceSnapshot === "string" ? hit.evidenceSnapshot : "",
+      scrapedAt,
+      simulated: hit.simulated === true,
+    };
+  });
+}
+
 const confidenceStyle = {
   CONFIRMED: "bg-rose-50 text-rose-700 ring-rose-200",
   PROBABLE: "bg-orange-50 text-orange-700 ring-orange-200",
@@ -48,23 +97,20 @@ export default function MarketplaceSentinelTab({ onNotice, onHitsUpdated }: Mark
     setScanning(true);
     try {
       const response = await fetch("/api/sentinel/scan", { method: "POST" });
-      const data = (await response.json()) as {
-        error?: string;
-        detail?: string;
-        hits?: Array<Omit<DashboardMarketplaceHit, "_id" | "alertId" | "evidenceSnapshot" | "scrapedAt"> & { id: string }>;
-        hitsSaved?: number;
-        simulatedHits?: number;
-      };
-      if (!response.ok) throw new Error(data.detail || data.error || "Marketplace scan failed.");
-      const mapped: DashboardMarketplaceHit[] = (data.hits ?? []).map((hit) => ({
-        ...hit,
-        _id: hit.id,
-        alertId: "",
-        evidenceSnapshot: "",
-        scrapedAt: new Date().toISOString(),
-      }));
+      const payload: unknown = await response.json();
+      const data = isRecord(payload) ? payload : {};
+      if (!response.ok) {
+        throw new Error(
+          (typeof data.detail === "string" && data.detail) ||
+          (typeof data.error === "string" && data.error) ||
+          "Marketplace scan failed.",
+        );
+      }
+      const mapped = normalizeScanHits(payload);
+      const savedCount = typeof data.hitsSaved === "number" ? data.hitsSaved : mapped.length;
+      const simulatedCount = typeof data.simulatedHits === "number" ? data.simulatedHits : 0;
       setHits(mapped);
-      onNotice(`Scan complete: ${data.hitsSaved ?? mapped.length} listings saved${data.simulatedHits ? ` (${data.simulatedHits} simulated demo listings)` : ""}.`);
+      onNotice(`Scan complete: ${savedCount} listings saved${simulatedCount ? ` (${simulatedCount} simulated demo listings)` : ""}.`);
       onHitsUpdated();
     } catch (error) {
       onNotice(error instanceof Error ? error.message : "Marketplace scan failed.", true);
@@ -125,12 +171,18 @@ export default function MarketplaceSentinelTab({ onNotice, onHitsUpdated }: Mark
               <article key={hit._id} className="grid gap-3 p-4 md:grid-cols-[1fr_auto] md:items-center md:px-5">
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className={`rounded-full px-2 py-1 text-[10px] font-bold ring-1 ring-inset ${confidenceStyle[hit.matchTier]}`}>{hit.matchTier} · {hit.confidenceScore}%</span>
+                    <span className={`rounded-full px-2 py-1 text-[10px] font-bold ring-1 ring-inset ${confidenceStyle[hit.matchTier]}`}>{hit.matchTier} · {(hit.confidenceScore ?? 0).toLocaleString("en-PK")}%</span>
                     <span className="rounded-md bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-600">{hit.platform}</span>
                     {hit.simulated && <span className="rounded-md bg-slate-100 px-2 py-1 text-[10px] font-bold text-slate-500">SIMULATED</span>}
                   </div>
                   <h3 className="mt-2 truncate text-sm font-bold text-slate-900">{hit.listingTitle}</h3>
-                  <p className="mt-1 text-xs text-slate-500">Alert {hit.alertNo} · Seller as displayed: {hit.sellerName} · PKR {hit.listedPricePkr.toLocaleString("en-PK")}</p>
+                  <p className="mt-1 text-xs text-slate-500">
+                    Alert {hit.alertNo} · Seller as displayed: {hit.sellerName} ·{" "}
+                    {typeof hit.listedPricePkr === "number"
+                      ? `PKR ${hit.listedPricePkr.toLocaleString("en-PK")}`
+                      : "Price unlisted"}
+                    {" · "}Observed {hit.scrapedAt ? new Date(hit.scrapedAt).toLocaleString() : "Just now"}
+                  </p>
                 </div>
                 <a href={hit.listingUrl} rel="noreferrer" target="_blank" className="inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                   View listing <ExternalLink className="h-3.5 w-3.5" /><ArrowUpRight className="h-3 w-3 text-slate-400" />
