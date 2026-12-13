@@ -1,0 +1,51 @@
+storeId,skuCode,brandName,genericSalt,dosageStrength,manufacturer,batchNo,expiryDate,quantityInStock,unitPurchasePricePkr,unitMrpPkr,supplierDistributor,purchaseInvoiceNo
+LAHORE-MAIN-01,TAB-PARA-500-001,Reliefa,Paracetamol,500mg,Crescent Pharma Labs,CRP24001,2027-06-30,25,2.4,3,CityMed Distributors,INV-LHR-2026-0001
+LAHORE-MAIN-01,TAB-PARA-500-001,Reliefa,Paracetamol,500mg,Crescent Pharma Labs,CRP24002,2027-09-30,29,2.4,3,Punjab Pharma Supply,INV-LHR-2026-0002
+LAHORE-MAIN-01,TAB-PARA-500-001,Reliefa,Paracetamol,500mg,Crescent Pharma Labs,CRP24003,2028-01-31,33,2.4,3,Ravi Medical Wholesalers,INV-LHR-2026-0003
+LAHORE-MAIN-01,TAB-PARA-500-001,Reliefa,Paracetamol,500mg,Crescent Pharma Labs,CRP24004,2028-04-30,37,2.4,3,Crescent Distribution,INV-LHR-2026-0004
+LAHORE-MAIN-01,TAB-PARA-500-001,Reliefa,Paracetamol,500mg,Crescent Pharma Labs,CRP24005,2028-07-31,41,2.4,3,Lahore Healthcare Traders,INV-LHR-2026-0005
+LAHORE-MAIN-01,TAB-PARA-500-002,ParaSure,Paracetamol,500mg,MedAxis Pakistan,MAP26101,2027-06-30,31,2.7,3.5,CityMed Distributors,INV-LHR-2026-0006
+LAHORE-MAIN-01,TAB-PARA-500-002,ParaSure,Paracetamol,500mg,MedAxis Pakistan,MAP26102,2027-09-30,35,2.7,3.5,Punjab Pharma Supply,INV-LHR-2026-0007
+LAHORE-MAIN-01,TAB-PARA-500-002,ParaSure,Paracetamol,500mg,MedAxis Pakistan,MAP26103,2028-01-31,39,2.7,3.5,Ravi Medical Wholesalers,INV-LHR-2026-0008
+LAHORE-MAIN-01,TAB-PARA-500-002,ParaSure,Paracetamol,500mg,MedAxis Pakistan,MAP26104,2028-04-30,43,2.7,3.5,Crescent Distribution,INV-LHR-2026-0009
+LAHORE-MAIN-01,TAB-PARA-500-002,ParaSure,Paracetamol,500mg,MedAxis Pakistan,MAP26105,2028-07-31,47,2.7,3.5,Lahore Healthcare Traders,INV-LHR-2026-0010
+LAHORE-MAIN-01,TAB-AMLO-5-001,Cardiozen,Amlodipine,5mg,Darya Therapeutics,DTX26101,2027-06-30,37,5.2,6.5,CityMed Distributors,INV-LHR-2026-0011
+LAHORE-MAIN-01,TAB-AMLO-5-001,Cardiozen,Amlodipine,5mg,Darya Therapeutics,DTX26102,2027-09-30,41,5.2,6.5,Punjab Pharma Supply,INV-LHR-2026-0012
+LAHORE-MAIN-01,TAB-AMLO-5-001,Cardiozen,Amlodipine,5mg,Darya Therapeutics,DTX26103,2028-01-31,45,5.2,6.5,Ravi Medical Wholesalers,INV-LHR-2026-0013
+LAHORE-MAIN-01,TAB-AMLO-5-001,Cardiozen,Amlodipine,5mg,Darya Therapeutics,DTX26104,2028-04-30,49,5.2,6.5,Crescent Distribution,INV-LHR-2026-0014
+LAHORE-MAIN-01,TAB-AMLO-5-001,Cardiozen,Amlodipine,5mg,Darya Therapeutics,DTX26105,2028-07-31,53,5.2,6.5,Lahore Healthcare Traders,INV-LHR-2026-0015
+LAHORE-MAIN-01,TAB-AMLO-5-002,AmloCare,Amlodipine,5mg,NorthStar Therapeutics,NST26201,2027-06-30,43,4.8,6,CityMed Distributors,INV-LHR-2026-0016
+LAHORE-MAIN-01,TAB-AMLO-5-002,AmloCare,Amlodipine,5mg,NorthStar Therapeutics,NST26202,2027-09-30,47,4.8,6,Punjab Pharma Supply,INV-LHR-2026-0017
+LAHORE-MAIN-01,TAB-AMLO-5-002,AmloCare,Amlodipine,5mg,NorthStar Therapeutics,NST26203,2028-01-31,51,4.8,6,Ravi Medical Wholesalers,INV-LHR-2026-0018
+LAHORE-MAIN-01,TAB-AMLO-5-002,AmloCare,Amlodipine,5mg,NorthStar Therapeutics,NST26204,2028-04-30,55,4.8,6,Crescent Distribution,INV-LHR-2026-0019
+LAHORE-MAIN-01,TAB-AMLO-5-002,AmloCare,Amlodipine,5mg,NorthStar Therapeutics,NST26205,2028-07-31,59,4.8,6,Lahore Healthcare Traders,INV-LHR-2026-0020
+LAHORE-MAIN-01,TAB-CEFI-200-001,Cefraxin,Cefixime,200mg,IndusMed Laboratories,IMS26001,2027-06-30,49,29,36,CityMed Distributors,INV-LHR-2026-0021
+LAHORE-MAIN-01,TAB-CEFI-200-001,Cefraxin,Cefixime,200mg,IndusMed Laboratories,IMS26002,2027-09-30,53,29,36,Punjab Pharma Supply,INV-LHR-2026-0022
+LAHORE-MAIN-01,TAB-CEFI-200-001,Cefraxin,Cefixime,200mg,IndusMed Laboratories,IMS26003,2028-01-31,57,29,36,Ravi Medical Wholesalers,INV-LHR-2026-0023
+LAHORE-MAIN-01,TAB-CEFI-200-001,Cefraxin,Cefixime,200mg,IndusMed Laboratories,IMS26004,2028-04-30,61,29,36,Crescent Distribution,INV-LHR-2026-0024
+LAHORE-MAIN-01,TAB-CEFI-200-001,Cefraxin,Cefixime,200mg,IndusMed Laboratories,IMS26005,2028-07-31,65,29,36,Lahore Healthcare Traders,INV-LHR-2026-0025
+LAHORE-MAIN-01,TAB-CEFI-200-002,CefiSure,Cefixime,200mg,BioVale Laboratories,BVL26201,2027-06-30,55,27,34,CityMed Distributors,INV-LHR-2026-0026
+LAHORE-MAIN-01,TAB-CEFI-200-002,CefiSure,Cefixime,200mg,BioVale Laboratories,BVL26202,2027-09-30,59,27,34,Punjab Pharma Supply,INV-LHR-2026-0027
+LAHORE-MAIN-01,TAB-CEFI-200-002,CefiSure,Cefixime,200mg,BioVale Laboratories,BVL26203,2028-01-31,63,27,34,Ravi Medical Wholesalers,INV-LHR-2026-0028
+LAHORE-MAIN-01,TAB-CEFI-200-002,CefiSure,Cefixime,200mg,BioVale Laboratories,BVL26204,2028-04-30,67,27,34,Crescent Distribution,INV-LHR-2026-0029
+LAHORE-MAIN-01,TAB-CEFI-200-002,CefiSure,Cefixime,200mg,BioVale Laboratories,BVL26205,2028-07-31,71,27,34,Lahore Healthcare Traders,INV-LHR-2026-0030
+LAHORE-MAIN-01,TAB-METF-500-001,Glycomet,Metformin hydrochloride,500mg,Pakwell Pharma,PWP26101,2027-01-15,61,3.2,4,CityMed Distributors,INV-LHR-2026-0031
+LAHORE-MAIN-01,TAB-METF-500-001,Glycomet,Metformin hydrochloride,500mg,Pakwell Pharma,PWP26102,2027-09-30,65,3.2,4,Punjab Pharma Supply,INV-LHR-2026-0032
+LAHORE-MAIN-01,TAB-METF-500-001,Glycomet,Metformin hydrochloride,500mg,Pakwell Pharma,PWP26103,2028-01-31,69,3.2,4,Ravi Medical Wholesalers,INV-LHR-2026-0033
+LAHORE-MAIN-01,TAB-METF-500-001,Glycomet,Metformin hydrochloride,500mg,Pakwell Pharma,PWP26104,2028-04-30,73,3.2,4,Crescent Distribution,INV-LHR-2026-0034
+LAHORE-MAIN-01,TAB-METF-500-001,Glycomet,Metformin hydrochloride,500mg,Pakwell Pharma,PWP26105,2028-07-31,77,3.2,4,Lahore Healthcare Traders,INV-LHR-2026-0035
+LAHORE-MAIN-01,CAP-OMEP-20-001,Omecare,Omeprazole,20mg,Saffron Biocare,SFB26201,2027-06-30,67,8,10,CityMed Distributors,INV-LHR-2026-0036
+LAHORE-MAIN-01,CAP-OMEP-20-001,Omecare,Omeprazole,20mg,Saffron Biocare,SFB26202,2027-09-30,71,8,10,Punjab Pharma Supply,INV-LHR-2026-0037
+LAHORE-MAIN-01,CAP-OMEP-20-001,Omecare,Omeprazole,20mg,Saffron Biocare,SFB26203,2028-01-31,75,8,10,Ravi Medical Wholesalers,INV-LHR-2026-0038
+LAHORE-MAIN-01,CAP-OMEP-20-001,Omecare,Omeprazole,20mg,Saffron Biocare,SFB26204,2028-04-30,79,8,10,Crescent Distribution,INV-LHR-2026-0039
+LAHORE-MAIN-01,CAP-OMEP-20-001,Omecare,Omeprazole,20mg,Saffron Biocare,SFB26205,2028-07-31,83,8,10,Lahore Healthcare Traders,INV-LHR-2026-0040
+LAHORE-MAIN-01,SACH-ORS-205-001,Rehydra-ORS,Oral rehydration salts,20.5g sachet,BioVale Laboratories,BVL26101,2027-06-30,73,19,25,CityMed Distributors,INV-LHR-2026-0041
+LAHORE-MAIN-01,SACH-ORS-205-001,Rehydra-ORS,Oral rehydration salts,20.5g sachet,BioVale Laboratories,BVL26102,2027-09-30,77,19,25,Punjab Pharma Supply,INV-LHR-2026-0042
+LAHORE-MAIN-01,SACH-ORS-205-001,Rehydra-ORS,Oral rehydration salts,20.5g sachet,BioVale Laboratories,BVL26103,2028-01-31,81,19,25,Ravi Medical Wholesalers,INV-LHR-2026-0043
+LAHORE-MAIN-01,SACH-ORS-205-001,Rehydra-ORS,Oral rehydration salts,20.5g sachet,BioVale Laboratories,BVL26104,2028-04-30,85,19,25,Crescent Distribution,INV-LHR-2026-0044
+LAHORE-MAIN-01,SACH-ORS-205-001,Rehydra-ORS,Oral rehydration salts,20.5g sachet,BioVale Laboratories,BVL26105,2028-07-31,89,19,25,Lahore Healthcare Traders,INV-LHR-2026-0045
+LAHORE-MAIN-01,CAP-CHOL-2000-001,D3Plus,Cholecalciferol,2000IU,ValleyCare Labs,VCL26301,2027-06-30,79,6,8,CityMed Distributors,INV-LHR-2026-0046
+LAHORE-MAIN-01,CAP-CHOL-2000-001,D3Plus,Cholecalciferol,2000IU,ValleyCare Labs,VCL26302,2027-02-20,83,6,8,Punjab Pharma Supply,INV-LHR-2026-0047
+LAHORE-MAIN-01,CAP-CHOL-2000-001,D3Plus,Cholecalciferol,2000IU,ValleyCare Labs,VCL26303,2028-01-31,87,6,8,Ravi Medical Wholesalers,INV-LHR-2026-0048
+LAHORE-MAIN-01,CAP-CHOL-2000-001,D3Plus,Cholecalciferol,2000IU,ValleyCare Labs,VCL26304,2028-04-30,91,6,8,Crescent Distribution,INV-LHR-2026-0049
+LAHORE-MAIN-01,CAP-CHOL-2000-001,D3Plus,Cholecalciferol,2000IU,ValleyCare Labs,VCL26305,2028-07-31,95,6,8,Lahore Healthcare Traders,INV-LHR-2026-0050
